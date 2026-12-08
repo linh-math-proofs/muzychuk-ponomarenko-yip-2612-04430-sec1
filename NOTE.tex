@@ -1,0 +1,204 @@
+\documentclass[reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Every direction graph is a CI-graph with respect to T x| Z},
+  pdfauthor={Linh V. H. Le}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\DeclareMathOperator{\AG}{AG}
+\DeclareMathOperator{\PG}{PG}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GaL}{\Gamma L}
+\DeclareMathOperator{\AGaL}{A\Gamma L}
+\DeclareMathOperator{\PGaL}{P\Gamma L}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Iso}{Iso}
+\DeclareMathOperator{\Cay}{Cay}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\dir}{dir}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{im}
+
+\begin{document}
+
+\title[Every direction graph is a CI-graph]{Every direction graph is a $\mathrm{CI}$-graph with respect to $T \rtimes Z$}
+\author{Linh V. H. Le}
+\email{vhlinhle@gmail.com}
+
+\begin{abstract}
+Muzychuk, Ponomarenko, and Yip (\texttt{arXiv:2612.04430}) established that when $q \to \infty$ through prime powers, almost all direction graphs $X(\mathbb{F}_q, D)$ on the vector space $\mathbb{F}_q^2$ are $\mathrm{CI}$-graphs over the group $G = T \rtimes Z$ of translations and nonzero scalar multiplications, and asked in Section~1 whether every direction graph is a $\mathrm{CI}$-graph. We prove that this holds for every finite field $\mathbb{F}_q$ and every subset $D \subseteq \PG(1, \mathbb{F}_q)$. Our proof yields a deterministic polynomial-time isomorphism test for Problem~A whose exponent does not depend on the field degree.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main result}
+
+We follow the notation of Muzychuk, Ponomarenko, and Yip~\cite{MPY2026}. Let $\mathbb{F} = \mathbb{F}_q$ be a finite field of order $q = p^d$ ($p$ prime, $d \ge 1$), and put $\Omega = \mathbb{F}^2$. For $D \subseteq \PG(1, \mathbb{F})$, the \emph{direction graph} $X(\mathbb{F}, D) = \Cay((\mathbb{F}^2, +), S_D)$ has vertex set $\Omega$ and connection set $S_D = \{w \in \mathbb{F}^2 \setminus \{0\} : \dir(0, w) \in D\}$, where $\dir(u, v) = (x - x' : y - y') \in \PG(1, \mathbb{F})$ for distinct $u = (x, y)$ and $v = (x', y')$. Let $T$ be the translation group of $\mathbb{F}^2$, let $Z = \{x \mapsto c x : c \in \mathbb{F}^\times\} \le \GL(2, \mathbb{F})$ be the scalar subgroup, and put $G = T \rtimes Z \le \AGL(2, \mathbb{F})$. Since the $G$-invariant graphs on $\Omega$ are the direction graphs $X(\mathbb{F}, D')$ and $N_{\Sym(\Omega)}(G) = \AGaL(2, \mathbb{F})$~\cite[Section~1]{MPY2026}, $X(\mathbb{F}, D)$ is a \emph{$\mathrm{CI}$-graph with respect to $G$}~\cite[Definition~1.2]{MPY2026} if and only if $X(\mathbb{F}, D) \cong X(\mathbb{F}, D')$ implies that $D'$ lies in the $\PGaL(2, \mathbb{F})$-orbit of $D$. In~\cite[Theorem~1.3]{MPY2026}, the authors proved this for almost all $D \subseteq \PG(1, \mathbb{F}_q)$ as $q \to \infty$ and asked before Theorem~1.3 whether it holds for \emph{every} direction graph.
+
+\begin{theorem}\label{thm:main}
+For every finite field $\mathbb{F}$ and every $D \subseteq \PG(1, \mathbb{F})$, the direction graph $X(\mathbb{F}, D)$ is a $\mathrm{CI}$-graph with respect to $G = T \rtimes Z$. Equivalently, for all $D, D' \subseteq \PG(1, \mathbb{F})$, $X(\mathbb{F}, D) \cong X(\mathbb{F}, D')$ if and only if $D$ and $D'$ belong to the same $\PGaL(2, \mathbb{F})$-orbit.
+\end{theorem}
+
+As noted in~\cite[Sections~1 and~5]{MPY2026}, Theorem~\ref{thm:main} resolves the uniform complexity question for Problem~A (testing whether $X(\mathbb{F}, D) \cong X(\mathbb{F}, D')$ given $\mathbb{F}$ of order $q = p^d$ and $D, D' \subseteq \PG(1, \mathbb{F})$).
+
+\begin{corollary}\label{cor:probA}
+Problem~A can be solved deterministically in time $\tilde{O}(q^4)$ (polynomial in $n = q^2$ with an exponent independent of $d$) by testing whether any of the $dq(q^2 - 1)$ elements of $\PGaL(2, \mathbb{F}_q)$ maps $D$ onto $D'$.
+\end{corollary}
+
+\subsection*{Proof overview}
+After possibly taking complements, and handling $|D| \le 3$ by $3$-transitivity of $\PGL(2, q)$ and $d = 1$ by~\cite[Remark~4.3]{MPY2026}, we may assume that $4 \le |D| = |D'| \le (q + 1)/2$ and $d \ge 2$. Theorem~4.1 of~\cite{MPY2026} shows that translating an isomorphism yields $f \in \GL(2d, p)$ with $f(S_D) = S_{D'}$. Letting $A_0 = \Stab_{\GL(2d, p)}(S_D)$ and $Z_1 = f^{-1} Z f \le A_0$, Babai's criterion shows that Theorem~\ref{thm:main} follows once $Z_1$ is conjugate to $Z$ within $A_0$. If $p^d - 1$ has a Zsigmondy primitive prime divisor $r$ ($r^a \parallel (p^d - 1)$), then $v_r(|\GL(2d, p)|) = 2a$ implies that the Sylow $r$-subgroups of $\GL(2d, p)$ are isomorphic to $C_{r^a} \times C_{r^a}$ and hence abelian. Conjugating Sylow $r$-subgroups within $A_0$ makes the order-$r^a$ parts $Z_r$ and $Z_{1, r}'$ commute; since $C_{\GL(2d, p)}(Z_r) = \GL(2, q)$, $Z_{1, r}'$ diagonalizes over $\mathbb{F}_q$, which forces $Z_1' = h Z^{(j)} h^{-1}$ for a twisted scalar group $Z^{(j)} = \{\diag(c, c^{p^j})\}$ and forces $h^{-1}(D) \setminus \{0, \infty\}$ to be a union of field-norm fibers preserved by $(x, y) \mapsto (x, y^{p^j}) \in A_0$. The two cases where Zsigmondy's theorem does not apply, $d = 2$ and $q = 64$, are handled by counting incidence pairs on reguli for $q = s^2$ and by Ball's theorem~\cite{Ball2003} together with a subline union bound at $q = 64$.
+
+\section{Reductions, Babai's criterion, and net isomorphisms}
+
+Let $\mathbb{F} = \mathbb{F}_q$ ($q = p^d$) and suppose $X(\mathbb{F}, D) \cong X(\mathbb{F}, D')$. Comparing degrees $|D|(q - 1) = |D'|(q - 1)$ gives $|D| = |D'|$. Passing to complements $\overline{D} = \PG(1, \mathbb{F}) \setminus D$ if needed, assume $2|D| \le q + 1$; since $3$-transitivity of $\GL(2, \mathbb{F})$ handles $|D| \le 3$, assume $4 \le |D| = |D'| \le (q + 1)/2$ ($q = p^d \ge 7$). Viewing $V = \mathbb{F}^2$ over $\mathbb{F}_p$, \cite[Theorem~4.1]{MPY2026} gives $\Iso(X(\mathbb{F}, D), X(\mathbb{F}, D')) \subseteq \AGL(2d, p)$; translating yields $f \in \GL(2d, p)$ with $f(S_D) = S_{D'}$. Since $\GL(2, p) \le \AGaL(2, \mathbb{F}_p)$ handles $d = 1$~\cite[Remark~4.3]{MPY2026}, assume $d \ge 2$. Identify $\PG(1, \mathbb{F}_q)$ with the Desarguesian spread $\mathcal{D}_0$ of $1$-dimensional $\mathbb{F}_q$-subspaces of $V$, put $E_0 = \mathbb{F}_q \cdot I_2 \subset \End_{\mathbb{F}_p}(V)$, $Z_0 = Z = E_0^\times \le \GL(2d, p)$, $A_0 := \Stab_{\GL(2d, p)}(S_D)$, and $Z_1 := f^{-1} Z_0 f \le A_0$.
+
+\begin{lemma}[Babai's criterion]\label{lem:babai}
+If $u Z_1 u^{-1} = Z_0$ for some $u \in A_0$, then $g := f u^{-1} \in \GaL(2, \mathbb{F}_q) \le \AGaL(2, \mathbb{F}_q)$ satisfies $g(S_D) = S_{D'}$.
+\end{lemma}
+
+\begin{proof}
+Since $u \in A_0$, $g(S_D) = f(u^{-1}(S_D)) = S_{D'}$. Additivity of $g$ gives $g T g^{-1} = T$, while $g Z_0 g^{-1} = f u^{-1} Z_0 u f^{-1} = f Z_1 f^{-1} = Z_0$. Thus $g \in N_{\Sym(\Omega)}(T \rtimes Z_0) = \AGaL(2, \mathbb{F}_q)$ with $g(0) = 0$, so $g \in \GaL(2, \mathbb{F}_q)$.
+\end{proof}
+
+\begin{lemma}[Net isomorphism without $(\mathrm{G2})$]\label{lem:net}
+Suppose $|D| \ge 3$ and $f \in \GL(2d, p)$ satisfies $f(S_D) = S_{D'}$ and maps every $\mathbb{F}_q$-line in $D$ onto an $\mathbb{F}_q$-line (necessarily in $D'$). Then some $g \in \GaL(2, \mathbb{F}_q)$ satisfies $g(S_D) = S_{D'}$.
+\end{lemma}
+
+\begin{proof}
+Pre- and post-composing $f$ with elements of $\GL(2, \mathbb{F}_q)$ normalizing three distinct lines of $D$ and their images in $D'$ to $\infty = (0 : 1)$, $0 = (1 : 0)$, and $1 = (1 : 1)$, we may assume $\{\infty, 0, 1\} \subseteq D, D'$ and that $f$ preserves $\{0\} \times \mathbb{F}_q$, $\mathbb{F}_q \times \{0\}$, and $\{(x, x) : x \in \mathbb{F}_q\}$. By~\cite[Section~3, Claim]{MPY2026}, $f(x, y) = (u(x), u(y))$ for an $\mathbb{F}_p$-linear bijection $u : \mathbb{F}_q \to \mathbb{F}_q$; scaling over $\mathbb{F}_q^\times$, assume $u(1) = 1$.
+
+As in~\cite[Lemma~3.1]{MPY2026}, for every finite direction $t$ with $(1 : t) \in D$, $f$ maps $\{(x, tx) : x \in \mathbb{F}_q\}$ onto the $\mathbb{F}_q$-line through $(1, u(t))$, so $u(tx) = u(t)u(x)$ for all $x \in \mathbb{F}_q$. Thus $K := \{t \in \mathbb{F}_q : u(tx) = u(t)u(x) \text{ for all } x \in \mathbb{F}_q\}$ contains $0, 1$ and is closed under subtraction and multiplication ($u(stx) = u(s)u(t)u(x) = u(st)u(x)$ via $x = 1$), hence is a subfield of $\mathbb{F}_q$ containing all finite slopes of $D$. Moreover, $u|_K : K \hookrightarrow \mathbb{F}_q$ is an injective ring map; by uniqueness of the subfield of order $|K|$ in $\mathbb{F}_q$, $u(K) = K$ and $u|_K \in \Gal(K / \mathbb{F}_p)$, extending to some $\tau \in \Gal(\mathbb{F}_q / \mathbb{F}_p)$. Then $(x, y) \mapsto (\tau(x), \tau(y)) \in \GaL(2, \mathbb{F}_q)$ agrees with $f$ on $(0, 1)$ and $(1, t)$ for all $(1 : t) \in D$, mapping $D$ onto $D'$; undoing the $\GL(2, \mathbb{F}_q)$ normalizations yields $g \in \GaL(2, \mathbb{F}_q)$ with $g(S_D) = S_{D'}$.
+\end{proof}
+
+\section{Norm-fiber untwisting and Zsigmondy Sylow-$r$ rigidity}
+
+For $0 \le j < d$, define $M_j \in \GL(2d, p)$ by $M_j(x, y) = (x, y^{p^j})$ and set $Z^{(j)} := M_j Z_0 M_j^{-1} = \{\diag(c, c^{p^j}) : c \in \mathbb{F}_q^\times\}$.
+
+\begin{lemma}[Norm-fiber untwisting]\label{lem:norm}
+If $Z_1' := h Z^{(j)} h^{-1} \le A_0$ for some $h \in \GL(2, \mathbb{F}_q)$ and $0 \le j < d$, then $b := h M_j h^{-1}$ belongs to $A_0$ and satisfies $b^{-1} Z_1' b = Z_0$.
+\end{lemma}
+
+\begin{proof}
+Put $\tilde{D} := h^{-1}(D)$, so $S_{\tilde{D}} = h^{-1}(S_D)$ is preserved by $Z_0$ and $h^{-1} Z_1' h = Z^{(j)}$. Let $\mathbb{F}_s := \Fix(x \mapsto x^{p^j}) = \mathbb{F}_{p^{\gcd(j, d)}} \le \mathbb{F}_q$, and let $N : \mathbb{F}_q^\times \to \mathbb{F}_s^\times$, $N(x) = x^{(q - 1)/(s - 1)}$, be the field norm. The homomorphism $\phi : \mathbb{F}_q^\times \to \mathbb{F}_q^\times$, $\phi(c) = c^{p^j - 1}$, has kernel $\mathbb{F}_s^\times$, so $|\im(\phi)| = (q - 1)/(s - 1) = |\ker(N)|$; since $N(c^{p^j - 1}) = N(c)^{p^j - 1} = 1$, we have $\im(\phi) = \ker(N)$.
+
+For any $t \in \mathbb{F}_q^\times$ with $(1 : t) \in \tilde{D}$ and $c \in \mathbb{F}_q^\times$, $(1, t) \in S_{\tilde{D}}$ gives $(c, c^{p^j} t) \in S_{\tilde{D}}$, so $(1 : c^{p^j - 1} t) \in \tilde{D}$; thus $\{t \in \mathbb{F}_q^\times : (1 : t) \in \tilde{D}\}$ is a union of fibers of $N$. Now $M_j$ preserves $\{0\} \times \mathbb{F}_q$ and $\mathbb{F}_q \times \{0\}$, and for $x, t \in \mathbb{F}_q^\times$ with $(1 : t) \in \tilde{D}$, the image $M_j(x, tx) = (x, t^{p^j} x^{p^j})$ has slope $t' = t^{p^j} x^{p^j - 1}$ satisfying $N(t') = N(t)^{p^j} N(x^{p^j - 1}) = N(t)$ (as $N(t) \in \mathbb{F}_s$), so $(1 : t') \in \tilde{D}$ and $M_j(x, tx) \in S_{\tilde{D}}$. Bijectivity gives $M_j(S_{\tilde{D}}) = S_{\tilde{D}}$, whence $b \in A_0$; since $h \in \GL(2, \mathbb{F}_q)$ centralizes $Z_0$, $b^{-1} Z_1' b = h M_j^{-1} Z^{(j)} M_j h^{-1} = Z_0$.
+\end{proof}
+
+\begin{corollary}\label{cor:gl2q}
+If $Z_1 = f^{-1} Z_0 f \le \GL(2, \mathbb{F}_q)$, then there exists $g \in \GaL(2, \mathbb{F}_q)$ with $g(S_D) = S_{D'}$.
+\end{corollary}
+
+\begin{proof}
+Pick a generator $c$ of $\mathbb{F}_q^\times$. The generator $z_1 := f^{-1}(c \cdot I_2) f \in \GL(2, \mathbb{F}_q)$ of $Z_1$ is $\GL(2d, p)$-conjugate to $c \cdot I_2$, hence annihilated by $\prod_{t=0}^{d-1}(X - c^{p^t}) \in \mathbb{F}_p[X]$, which splits into distinct linear factors over $\mathbb{F}_q$. Thus $h^{-1} z_1 h = \diag(c^{p^u}, c^{p^v})$ for some $h \in \GL(2, \mathbb{F}_q)$ and $0 \le u, v < d$. Setting $c' = c^{p^u}$ and $j = (v - u) \bmod d$ gives $Z_1 = h Z^{(j)} h^{-1} \le A_0$, so Lemmas~\ref{lem:norm} and~\ref{lem:babai} conclude.
+\end{proof}
+
+\begin{lemma}[Sylow-$r$ rigidity]\label{lem:sylow}
+Let $q = s^k$ with $k \ge 2$ ($\mathbb{F}_s \le \mathbb{F}_q$), and let $r$ be a primitive prime divisor of $s^k - 1$ ($r \mid (s^k - 1)$ and $r \nmid (s^i - 1)$ for $1 \le i < k$), with $r^a \parallel (s^k - 1)$ ($a \ge 1$). Suppose $A_0' \le A_0 \cap \GL_{\mathbb{F}_s}(V)$ contains $Z_0$ and $Z_1$, and either: {\rm(i)}~$s = p$ and $k = d$, or {\rm(ii)}~$(s, k, r) = (4, 3, 7)$ ($q = 64$, $a = 1$) and the unique order-$3$ subgroup of $Z_1$ is $\mathbb{F}_4^\times \cdot I_2$. Then $Z_1$ is conjugate to $Z_0$ inside $A_0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Abelian Sylow $r$-subgroups.} Note $r$ is odd (if $s$ is odd, $2 \mid (s - 1)$ is not primitive for $k \ge 2$). In $|\GL(2k, s)| = s^{\binom{2k}{2}} \prod_{i=1}^{2k} (s^i - 1)$, $r \mid (s^i - 1)$ only when $\operatorname{ord}_r(s) = k$ divides $i$, i.e., $i \in \{k, 2k\}$. Since $r$ is odd and $s^k \equiv 1 \pmod r$, $r \nmid (s^k + 1)$, so $v_r(s^{2k} - 1) = v_r(s^k - 1) = a$ and $v_r(|\GL(2k, s)|) = 2a$. Thus $\{\diag(c_1, c_2) : c_1, c_2 \in \mathbb{F}_q^\times,\, c_1^{r^a} = c_2^{r^a} = 1\} \cong C_{r^a} \times C_{r^a} \le \GL(2, \mathbb{F}_q)$ has order $r^{2a}$ and is an abelian Sylow $r$-subgroup of $\GL(2k, s)$; by Sylow's theorem, every $r$-subgroup of $\GL(2k, s)$ is abelian.
+
+\emph{Step 2: Conjugating $r$-parts.} Fix a generator $c$ of $\mathbb{F}_q^\times$, put $m = (q - 1)/r^a$, and set $c_0 = c^m$ (order $r^a$). Let $Z_{0, r} = \langle c_0 \cdot I_2 \rangle \le Z_0$ and $Z_{1, r} = f^{-1} Z_{0, r} f \le Z_1$, and pick $R_0, R_1 \in \Syl_r(A_0')$ containing $Z_{0, r}, Z_{1, r}$. Some $a_1 \in A_0'$ gives $a_1 R_1 a_1^{-1} = R_0$; put $Z_1' = a_1 Z_1 a_1^{-1} \le A_0'$ and $Z_{1, r}' = a_1 Z_{1, r} a_1^{-1} \le R_0$. Since $R_0$ is abelian, $Z_{1, r}'$ commutes with $Z_{0, r}$; primitivity of $r$ gives $\mathbb{F}_s(c_0) = \mathbb{F}_q$, so $Z_{1, r}' \le C_{\GL(2k, s)}(Z_{0, r}) = \GL(2, \mathbb{F}_q)$.
+
+\emph{Step 3: Diagonalization and untwisting.} Let $z_1' = a_1 f^{-1}(c \cdot I_2) f a_1^{-1}$ generate $Z_1'$, so $g_1 = (z_1')^m \in \GL(2, \mathbb{F}_q)$ generates $Z_{1, r}'$. As in Corollary~\ref{cor:gl2q}, $h^{-1} g_1 h = \diag(c_0^{p^u}, c_0^{p^v})$ for some $h \in \GL(2, \mathbb{F}_q)$ and $0 \le u, v < d$. Put $c_0' = c_0^{p^u}$. In case~(i), set $j = (v - u) \bmod d$; in case~(ii), $(c_0')^8 = c_0'$ ($c_0^7 = 1$), so choosing the even representative $j \in \{0, 2, 4\}$ congruent to $v - u \pmod 3$ ensures $M_j \in \GL(6, 4)$ while $(c_0')^{2^j} = c_0^{2^v}$. In both cases, $M_j(c_0' \cdot I_2) M_j^{-1} = h^{-1} g_1 h$.
+
+Put $z = M_j^{-1} h^{-1} z_1' h M_j \in \GL(2k, s)$. Then $z^m = c_0' \cdot I_2$ generates $Z_{0, r}$, so $z \in C_{\GL(2k, s)}(Z_{0, r}) = \GL(2, \mathbb{F}_q)$ conjugates via some $w \in \GL(2, \mathbb{F}_q)$ to $\diag(c^{p^\alpha}, c^{p^\beta})$ ($0 \le \alpha, \beta < d$). Taking $m$-th powers gives $\diag(c_0^{p^\alpha}, c_0^{p^\beta}) = c_0' \cdot I_2$, so $r \mid (p^{|\alpha - \beta|} - 1)$. In case~(i), primitivity of $r$ forces $\alpha = \beta$. In case~(ii), $7 \mid (2^{|\alpha - \beta|} - 1)$ gives $\alpha \equiv \beta \pmod 3$; meanwhile $a_1, h, M_j, w \in \GL(6, 4)$ centralize $\mathbb{F}_4^\times \cdot I_2$, and by hypothesis $(f^{-1}(c \cdot I_2)f)^{21} = \omega \cdot I_2$ ($\omega \in \mathbb{F}_4^\times \setminus \{1\}$), so $\diag((c^{21})^{2^\alpha}, (c^{21})^{2^\beta}) = w^{-1} z^{21} w = \omega \cdot I_2$ forces $\alpha \equiv \beta \pmod 2$, hence $\alpha = \beta$. Thus $z \in Z_0$ and $Z_1' = h Z^{(j)} h^{-1} \le A_0$, so Lemma~\ref{lem:norm} gives $b \in A_0$ with $(b^{-1} a_1) Z_1 (b^{-1} a_1)^{-1} = Z_0$.
+\end{proof}
+
+\section{The Zsigmondy exceptions $d = 2$ and $q = 64$}
+
+By Zsigmondy's theorem~\cite{Zsigmondy1892}, for $d \ge 2$, $p^d - 1$ admits a primitive prime divisor except when $d = 2$ or $(p, d) = (2, 6)$ ($q = 64$).
+
+\begin{lemma}[Regulus characterization]\label{lem:regulus}
+Let $\mathbb{F}_s < \mathbb{F}_{s^2}$ be finite fields.
+\begin{enumerate}[label={\rm(\alph*)},leftmargin=*,itemsep=2pt]
+\item Any $2$-dimensional $\mathbb{F}_s$-subspace $U \le \mathbb{F}_{s^2}^2$ meeting $\{0\} \times \mathbb{F}_{s^2}$, $\mathbb{F}_{s^2} \times \{0\}$, and $\{(w, w) : w \in \mathbb{F}_{s^2}\}$ nontrivially satisfies $U = z \cdot \mathbb{F}_s^2$ ($z \in \mathbb{F}_{s^2}^\times$), and the $\mathbb{F}_{s^2}$-lines meeting $U$ are precisely $\PG(1, \mathbb{F}_s) \subseteq \PG(1, \mathbb{F}_{s^2})$.
+\item Any two sublines $g_1(\PG(1, \mathbb{F}_s))$ and $g_2(\PG(1, \mathbb{F}_s))$ ($g_1, g_2 \in \PGL(2, \mathbb{F}_{s^2})$) sharing at least three points coincide.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Pick nonzero $(0, b), (a, 0), (z, z) \in U$. Since $|U| = s^2$, $U = \mathbb{F}_s(a, 0) \oplus \mathbb{F}_s(0, b)$, so $(z, z) = (\lambda a, \mu b)$ ($\lambda, \mu \in \mathbb{F}_s^\times$), giving $U = z \cdot \mathbb{F}_s^2$, whose nonzero vectors $z(x, y)$ ($x, y \in \mathbb{F}_s$) have directions $(x : y) \in \PG(1, \mathbb{F}_s)$.
+
+(b) Precomposing $g_1, g_2$ with $\PGL(2, \mathbb{F}_s)$ maps $\infty, 0, 1$ to three shared points; sharp $3$-transitivity of $\PGL(2, \mathbb{F}_{s^2})$ then gives $g_1 = g_2$ in $\PGL(2, \mathbb{F}_{s^2})$.
+\end{proof}
+
+\begin{lemma}[Quadratic case $q = s^2$]\label{lem:quad}
+Let $q = s^2$ ($s \ge 2$ a prime power), $3 \le |D| = |D'| \le (s^2 + 1)/2$, and suppose $f \in \GL_{\mathbb{F}_s}(\mathbb{F}_q^2) = \GL(4, s)$ satisfies $f(S_D) = S_{D'}$. Then some $g \in \GaL(2, \mathbb{F}_q)$ satisfies $g(S_D) = S_{D'}$.
+\end{lemma}
+
+\begin{proof}
+Put $\mathcal{D}_1 = \{f(\ell) : \ell \in \mathcal{D}_0\}$, $D_1 = \{f(\ell) : \ell \in D\}$, $E = D' \setminus \mathcal{D}_1$, and $F = D_1 \setminus \mathcal{D}_0$. Since $f(S_D) = S_{D'}$, we have $D_1 \cap \mathcal{D}_0 = D' \cap \mathcal{D}_1$, so $|E| = |F|$. If $E = \varnothing$, Lemma~\ref{lem:net} concludes; assume $E \ne \varnothing$ and fix $x \in E$.
+
+For distinct $2$-dimensional $\mathbb{F}_s$-subspaces $\ell \in \mathcal{D}_0$ and $m \in \mathcal{D}_1$ of $V \cong \mathbb{F}_s^4$, $\ell \cap m \ne \{0\}$ implies $|\ell \cap m \setminus \{0\}| = s - 1$. Since $x \in \mathcal{D}_0 \setminus \mathcal{D}_1$ meets no line of $D_1 \cap \mathcal{D}_0$, partitioning $x \setminus \{0\}$ (size $s^2 - 1$) across $F$ gives $|F_x| = s + 1$ for $F_x := \{m \in F : x \cap m \ne \{0\}\}$; symmetrically, each $m \in F_x$ meets $s + 1$ lines of $E$, hence $s$ lines of $E \setminus \{x\}$. Double counting incidences in $F_x \times (E \setminus \{x\})$ gives $\sum_{y \in E \setminus \{x\}} |F_x \cap F_y| = s(s + 1)$. If at most one $y_0 \in E \setminus \{x\}$ had $|F_x \cap F_{y_0}| \ge 3$, then $2|E| \le s^2 + 1$ would give $s(s + 1) \le (s + 1) + 2(|E| - 2) \le s^2 + s - 2$, a contradiction. Thus distinct $y_1, y_2 \in E \setminus \{x\}$ satisfy $|F_x \cap F_{y_i}| \ge 3$.
+
+Pick three distinct lines in $F_x \cap F_{y_1} \subseteq \mathcal{D}_1$. Normalizing them to $\infty, 0, 1$ in $\mathcal{D}_1$-coordinates via $\GL(2, \mathbb{F}_q)$, Lemma~\ref{lem:regulus}(a) gives $x = z_0 \mathbb{F}_s^2$, $y_1 = z_1 \mathbb{F}_s^2$, and $F_x = \PG(1, \mathbb{F}_s)$ (as $|F_x| = s + 1$). Normalizing three lines of $F_x \cap F_{y_2}$ to $\infty, 0, 1$ via $\GL(2, \mathbb{F}_s)$ (preserving every $z \mathbb{F}_s^2$) shows $y_2 = z_2 \mathbb{F}_s^2$ too, so $x, y_1, y_2$ each meet every $m \in F_x$. Returning to $\mathcal{D}_0$-coordinates and normalizing $x, y_1, y_2 \in \mathcal{D}_0$ to $\infty, 0, 1$ via $\GL(2, \mathbb{F}_q)$, Lemma~\ref{lem:regulus}(a) and $|F_x| = s + 1 = (s^2 - 1)/(s - 1)$ yield $F_x = \{w \cdot \mathbb{F}_s^2 : w \in \mathbb{F}_q^\times\}$.
+
+Pick $\omega \in \mathbb{F}_q \setminus \mathbb{F}_s$, so $V = (1 \cdot \mathbb{F}_s^2) \oplus (\omega \cdot \mathbb{F}_s^2)$. Each $T_c := f(c \cdot I_2)f^{-1}$ ($c \in \mathbb{F}_q^\times$) is $\mathbb{F}_s$-linear and fixes every line of $\mathcal{D}_1$, hence stabilizes $1 \cdot \mathbb{F}_s^2$, $\omega \cdot \mathbb{F}_s^2$, and $(1 + \omega) \cdot \mathbb{F}_s^2$ in $F_x$. By~\cite[Section~3, Claim]{MPY2026}, $T_c(v_0 + \omega v_1) = L(v_0) + \omega L(v_1)$ for $L = \bigl(\begin{smallmatrix}\alpha & \beta \\ \gamma & \delta\end{smallmatrix}\bigr) \in \GL(2, \mathbb{F}_s)$, which is $(u_1, u_2) \mapsto (\alpha u_1 + \beta u_2, \gamma u_1 + \delta u_2) \in \GL(2, \mathbb{F}_q)$. Thus $(f^{-1})^{-1} Z_0 f^{-1} = f Z_0 f^{-1} \le \GL(2, \mathbb{F}_q)$; applying Corollary~\ref{cor:gl2q} to $f^{-1} : S_{D'} \to S_D$ and inverting gives $g \in \GaL(2, \mathbb{F}_q)$ with $g(S_D) = S_{D'}$.
+\end{proof}
+
+\begin{lemma}[Remaining exception $q = 64$]\label{lem:q64}
+Theorem~\ref{thm:main} holds when $q = 64 = 2^6$ and $4 \le |D| = |D'| \le 32$.
+\end{lemma}
+
+\begin{proof}
+Given $f \in \GL(12, 2)$ with $f(S_D) = S_{D'}$, define $\mathcal{D}_1, D_1, E, F$ as in Lemma~\ref{lem:quad} and put $E_1 := f E_0 f^{-1} \subset \End_{\mathbb{F}_2}(V)$. Assume $E \ne \varnothing$ (else Lemma~\ref{lem:net} finishes). Each $m \in F$ is a $64$-clique of $X(\mathbb{F}_{64}, D')$ through $0$ that is not an $\mathbb{F}_{64}$-line, with $\dir_{\mathcal{D}_0}(m) \subseteq E$. By~\cite[Theorem~2.1 and Lemma~2.2]{MPY2026}, $\mathbb{F}_{s_m} \cdot m = m$ and $|\dir_{\mathcal{D}_0}(m)| \ge 64/s_m + 1$ for a proper subfield $\mathbb{F}_{s_m} < \mathbb{F}_{64}$ with $s_m > 2$, i.e., $\mathbb{F}_{s_m} \in \{\mathbb{F}_4, \mathbb{F}_8\}$. Setting $F_K := \{m \in F : K \cdot m = m\}$ ($K \in \{\mathbb{F}_4, \mathbb{F}_8\} \subset E_0$) gives $F = F_{\mathbb{F}_4} \cup F_{\mathbb{F}_8}$, and $F \setminus F_{\mathbb{F}_8} \ne \varnothing$ forces $|E| \ge 64/4 + 1 = 17$.
+
+\emph{Claim: for $K \in \{\mathbb{F}_4, \mathbb{F}_8\} \subset E_0$, either $K \subseteq E_1$ or $|F_K| \le 9$.} If $|F_K| \ge 3$, normalize three lines of $F_K \subseteq \mathcal{D}_1$ to $\infty, 0, 1$ in $\mathcal{D}_1$-coordinates; each $a \in K$ preserves them, hence acts as $(x, y) \mapsto (u_a(x), u_a(y))$ ($u_a \in \End_{\mathbb{F}_2}(\mathbb{F}_{64})$). Then $\{(x, tx)\} \in \mathcal{D}_1$ is $K$-invariant if and only if $t$ lies in the subfield $L_K := \{t \in \mathbb{F}_{64} : \forall a \in K,\, \forall x \in \mathbb{F}_{64},\, u_a(tx) = t u_a(x)\}$. If $L_K = \mathbb{F}_{64}$, then $u_a(x) = x u_a(1)$, giving $K \subseteq E_1$; else $|L_K| \le 8$ and $|F_K| \le |L_K| + 1 \le 9$.
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{$\mathbb{F}_8 \subseteq E_1$ or $\mathbb{F}_4 \subseteq E_1$:} For $K \in \{\mathbb{F}_8, \mathbb{F}_4\}$ with $K \subseteq E_1$, $f^{-1}(a \cdot I_2)f = \sigma(a) \cdot I_2$ ($a \in K$) defines an embedding $\sigma : K \hookrightarrow \mathbb{F}_{64}$, extending to $\tau \in \Gal(\mathbb{F}_{64} / \mathbb{F}_2)$. Setting $\tilde{\tau}(x, y) = (\tau(x), \tau(y)) \in \GaL(2, 64)$, $\tilde{f} := f \circ \tilde{\tau}$ is $K$-linear and maps $S_{\tilde{\tau}^{-1}(D)}$ onto $S_{D'}$. If $K = \mathbb{F}_8$, $\tilde{f} \in \GL(4, 8)$ and Lemma~\ref{lem:quad} ($s = 8$) gives $\tilde{g} \in \GaL(2, 64)$, so $g = \tilde{g} \circ \tilde{\tau}^{-1}$ concludes; if $K = \mathbb{F}_4$, $\tilde{f} \in \GL(6, 4)$ centralizes $\mathbb{F}_4^\times \cdot I_2$, so Lemma~\ref{lem:sylow}(ii) ($r = 7 \mid (4^3 - 1)$) and Lemma~\ref{lem:babai} conclude.
+
+\item \emph{Neither $\mathbb{F}_8 \subseteq E_1$ nor $\mathbb{F}_4 \subseteq E_1$:} By the Claim, $|F_{\mathbb{F}_8}|, |F_{\mathbb{F}_4}| \le 9$. Each $m \in F_{\mathbb{F}_8}$ is a $2$-dimensional $\mathbb{F}_8$-subspace of $\mathbb{F}_{64}^2$ meeting $\ge 64/8 + 1 = 9$ lines of $E$, so Lemma~\ref{lem:regulus}(a) shows $\dir_{\mathcal{D}_0}(m) \subseteq E$ is an $\mathbb{F}_8$-subline of size $9$. If $F \subseteq F_{\mathbb{F}_8}$, then $9 \le |E| = |F| = |F_{\mathbb{F}_8}| \le 9$, so all $9$ lines of $F_{\mathbb{F}_8}$ share the subline $R = E$. If $F \setminus F_{\mathbb{F}_8} \ne \varnothing$, then $17 \le |E| = |F| \le |F_{\mathbb{F}_4}| + |F_{\mathbb{F}_8}| \le 18$ and $|F_{\mathbb{F}_8}| \ge 8$; since distinct $\mathbb{F}_8$-sublines meet in $\le 2$ points (Lemma~\ref{lem:regulus}(b)), three sublines need $\ge 9 + 7 + 5 = 21 > 18$ points, so $E$ contains at most two $\mathbb{F}_8$-sublines and $\lceil 8/2 \rceil = 4$ members of $F_{\mathbb{F}_8}$ share one subline $R \subseteq E$. Normalizing $R$ to $\PG(1, \mathbb{F}_8)$ via $\GL(2, 64)$, Lemma~\ref{lem:regulus}(a) places four distinct lines $m_1, m_2, m_3, m_4 \in \mathcal{D}_1$ in $\{z \cdot \mathbb{F}_8^2 : z \in \mathbb{F}_{64}^\times\}$; rescaling an $\mathbb{F}_8$-basis $e_1, e_2$ of $\mathbb{F}_{64}$ puts $m_1 = e_1 \mathbb{F}_8^2$, $m_2 = e_2 \mathbb{F}_8^2$, $m_3 = (e_1 + e_2)\mathbb{F}_8^2$, $m_4 = (e_1 + \alpha e_2)\mathbb{F}_8^2$ ($\alpha \in \mathbb{F}_8 \setminus \mathbb{F}_2$). Each $T_c = f(c \cdot I_2)f^{-1}$ ($c \in \mathbb{F}_{64}^\times$) stabilizes $m_1, m_2, m_3$, giving $T_c(e_1 v_1 + e_2 v_2) = e_1 L(v_1) + e_2 L(v_2)$ ($L \in \End_{\mathbb{F}_2}(\mathbb{F}_8^2)$) by~\cite[Section~3, Claim]{MPY2026}; stabilizing $m_4$ forces $L(\alpha v) = \alpha L(v)$, and since $\mathbb{F}_2(\alpha) = \mathbb{F}_8$, $L \in \GL(2, \mathbb{F}_8)$ and $T_c \in \GL(2, \mathbb{F}_8) \le \GL(2, 64)$. Corollary~\ref{cor:gl2q} on $f^{-1} : S_{D'} \to S_D$ concludes.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:probA}]
+Section~2 reduces Theorem~\ref{thm:main} to $4 \le |D| = |D'| \le (q + 1)/2$, $d \ge 2$, and $f \in \GL(2d, p)$ mapping $S_D$ onto $S_{D'}$. Lemma~\ref{lem:quad} ($s = p$) settles $d = 2$; Lemma~\ref{lem:q64} settles $(p, d) = (2, 6)$; for $d \ge 3$ and $(p, d) \ne (2, 6)$, Zsigmondy's theorem~\cite{Zsigmondy1892} supplies a primitive prime divisor $r$ of $p^d - 1$, and Lemmas~\ref{lem:sylow}(i) and~\ref{lem:babai} conclude. Corollary~\ref{cor:probA} follows since $|\PGaL(2, \mathbb{F}_q)| = dq(q^2 - 1) = \tilde{O}(q^3)$ and testing $g(D) = D'$ takes $\tilde{O}(q)$ field operations.
+\end{proof}
+
+\section*{Verification and Acknowledgments}
+AI tools alongside formal and computational checks were used in working out and verifying the results in this note. Machine-checked formal proofs and standalone verification scripts for Theorem~\ref{thm:main} are available in the companion repository~\cite{Repo}.
+
+\begin{thebibliography}{9}
+
+\bibitem{Ball2003}
+S.~Ball,
+\emph{The number of directions determined by a function over a finite field},
+J.\ Combin.\ Theory Ser.\ A \textbf{104} (2003), no.~2, 341--350.
+
+\bibitem{Repo}
+L.~V.~H.~Le,
+\emph{Formal verification companion for the $\mathrm{CI}$-property of direction graphs},
+\url{https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1}, 2026.
+
+\bibitem{MPY2026}
+M.~Muzychuk, I.~Ponomarenko, and C.~H.~Yip,
+\emph{On isomorphism testing of strongly regular direction graphs},
+preprint, \texttt{arXiv:2612.04430v1}, December 2026.
+
+\bibitem{Zsigmondy1892}
+K.~Zsigmondy,
+\emph{Zur Theorie der Potenzreste},
+Monatsh.\ Math.\ Phys.\ \textbf{3} (1892), 265--284.
+
+\end{thebibliography}
+
+\end{document}

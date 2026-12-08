@@ -1,0 +1,65 @@
+name = "attempt_ws"
+version = "0.1.0"
+defaultTargets = ["Defs", "ModAffineness", "ModBasics", "ModCase64", "ModDirDefs", "ModDirLinearized", "ModDirRedei", "ModDirTheorem", "ModQuadratic", "ModSubfield", "ModSylowRigidity", "ModZsigmondy", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "ModAffineness"
+roots = ["ModAffineness"]
+
+[[lean_lib]]
+name = "ModBasics"
+roots = ["ModBasics"]
+
+[[lean_lib]]
+name = "ModCase64"
+roots = ["ModCase64"]
+
+[[lean_lib]]
+name = "ModDirDefs"
+roots = ["ModDirDefs"]
+
+[[lean_lib]]
+name = "ModDirLinearized"
+roots = ["ModDirLinearized"]
+
+[[lean_lib]]
+name = "ModDirRedei"
+roots = ["ModDirRedei"]
+
+[[lean_lib]]
+name = "ModDirTheorem"
+roots = ["ModDirTheorem"]
+
+[[lean_lib]]
+name = "ModQuadratic"
+roots = ["ModQuadratic"]
+
+[[lean_lib]]
+name = "ModSubfield"
+roots = ["ModSubfield"]
+
+[[lean_lib]]
+name = "ModSylowRigidity"
+roots = ["ModSylowRigidity"]
+
+[[lean_lib]]
+name = "ModZsigmondy"
+roots = ["ModZsigmondy"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
