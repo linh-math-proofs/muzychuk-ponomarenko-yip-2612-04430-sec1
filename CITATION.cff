@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Every direction graph is a CI-graph with respect to T Z"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Muzychuk, Ponomarenko, and Yip (arXiv:2612.04430) established that when q → ∞ through prime powers, almost all direction graphs X(F_q, D) on the vector space F_q^2 are CI-graphs over the group G = T Z of translations and nonzero scalar multiplications, and asked in Section 1 whether every direction graph is a CI-graph. We prove that this holds for every finite field F_q and"
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/muzychuk-ponomarenko-yip-2612-04430-sec1"
+date-released: "2026-12-11"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "On the isomorphism problem for direction graphs"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.04430"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2612.04430"
