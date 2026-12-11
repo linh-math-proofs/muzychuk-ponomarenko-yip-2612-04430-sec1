@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "Every direction graph is a CI-graph with respect to T Z"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -17,7 +18,15 @@ keywords:
   - "formal verification"
 references:
   - type: article
-    title: "On the isomorphism problem for direction graphs"
+    title: "On isomorphism testing of strongly regular direction graphs"
+    authors:
+      - given-names: "Mikhael"
+        family-names: "Muzychuk"
+      - given-names: "Ilia"
+        family-names: "Ponomarenko"
+      - given-names: "Chi Hoi"
+        family-names: "Yip"
+    year: 2026
     identifiers:
       - type: other
         value: "arXiv:2612.04430"
